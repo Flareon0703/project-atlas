@@ -25,21 +25,21 @@ Only lessons with status `verified` or `published` and at least one page are lea
 
 | Nation | Courses | With lessons | Mapped only | Learnable topics | Total topics | Lessons | Questions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| England | 79 | 21 | 58 | 104 | 267 | 139 | 1,841 |
+| England | 79 | 27 | 52 | 121 | 267 | 156 | 2,110 |
 | Wales | 41 | 4 | 37 | 19 | 85 | 20 | 292 |
 | Scotland | 51 | 3 | 48 | 14 | 102 | 16 | 224 |
 | Northern Ireland | 37 | 3 | 34 | 14 | 74 | 15 | 210 |
-| **Total** | **208** | **31** | **177** | **151** | **528** | **190** | **2,567** |
+| **Total** | **208** | **37** | **171** | **168** | **528** | **207** | **2,836** |
 
-Every one of the 31 courses that has lessons now has lessons for **all** of its topics. There are no published courses with mapped-only topics left inside them.
+Every one of the 37 courses that has lessons now has lessons for **all** of its topics. There are no published courses with mapped-only topics left inside them.
 
 ### Courses with complete lessons
 
-**England (21)**
+**England (27)**
 - KS1 Mathematics, KS1 English
 - KS2 Mathematics, KS2 English, KS2 Science
 - KS3 Mathematics, KS3 Science, KS3 English
-- GCSE Mathematics, GCSE Combined Science, GCSE Biology, GCSE Chemistry, GCSE Physics, GCSE Computing, GCSE English Language, GCSE English Literature, GCSE History, GCSE Geography, GCSE Spanish, GCSE French, GCSE Business
+- GCSE Mathematics, GCSE Combined Science, GCSE Biology, GCSE Chemistry, GCSE Physics, GCSE Computing, GCSE English Language, GCSE English Literature, GCSE History, GCSE Geography, GCSE Spanish, GCSE French, GCSE Business, GCSE Economics, GCSE Psychology, GCSE Sociology, GCSE Physical Education, GCSE Citizenship Studies, GCSE Religious Studies
 
 **Wales (4)**
 - Mathematics Progression Steps 2, 3, 4 and 5
@@ -52,7 +52,7 @@ Every one of the 31 courses that has lessons now has lessons for **all** of its 
 
 ### Mapped only (no lessons yet)
 
-177 courses remain mapped only, covering a further 377 topics. They include:
+171 courses remain mapped only, covering a further 360 topics. They include:
 - England: KS1 foundation subjects, KS2 humanities/arts/languages/computing, KS3 history/geography/computing/languages/arts/citizenship/RE, GCSE options, and all A-Level courses.
 - Wales: Progression Steps 1–5 for English, science, humanities, arts, languages, and post-16.
 - Scotland: Third/Fourth Level, National 4, Higher and Advanced Higher mathematics, plus BGE and senior-phase courses in other subjects.

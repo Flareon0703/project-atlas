@@ -24,6 +24,12 @@ import { engKs4EnglishLit } from './eng-ks4-english-lit';
 import { engKs4CombinedScience } from './eng-ks4-science';
 import { engKs4French } from './eng-ks4-french';
 import { engKs4Business } from './eng-ks4-business';
+import { engKs4Economics } from './eng-ks4-economics';
+import { engKs4Psychology } from './eng-ks4-psychology';
+import { engKs4Sociology } from './eng-ks4-sociology';
+import { engKs4Pe } from './eng-ks4-pe';
+import { engKs4Citizenship } from './eng-ks4-citizenship';
+import { engKs4Re } from './eng-ks4-re';
 import { engKs3Science } from './science-ks3';
 import { engKs4Chemistry } from './chemistry-gcse';
 import { engKs4Biology } from './biology-gcse';
@@ -57,6 +63,12 @@ const SUPERSEDED_SKELETONS = new Set([
   'eng-ks4-science',
   'eng-ks4-french',
   'eng-ks4-business',
+  'eng-ks4-economics',
+  'eng-ks4-psychology',
+  'eng-ks4-sociology',
+  'eng-ks4-pe',
+  'eng-ks4-citizenship',
+  'eng-ks4-re',
 ]);
 
 const notSuperseded = (c: Course): boolean => !SUPERSEDED_SKELETONS.has(c.id);
@@ -85,6 +97,12 @@ export const COURSES: Course[] = [
   engKs4CombinedScience,
   engKs4French,
   engKs4Business,
+  engKs4Economics,
+  engKs4Psychology,
+  engKs4Sociology,
+  engKs4Pe,
+  engKs4Citizenship,
+  engKs4Re,
   // England (mapped, lessons in development)
   ...engKs1Courses.filter(notSuperseded),
   ...engKs2Courses.filter(notSuperseded),

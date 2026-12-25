@@ -8,7 +8,7 @@ Last updated: 25 December 2026. Content version: `2026.12.25`.
 - **Onboarding**: welcome, discover, nation, year/stage, subjects, goals, meet tutors, finish. No account needed. Returning learners go straight to the dashboard.
 - **Curriculum catalogue**: 208 courses across England, Wales, Scotland and Northern Ireland, 528 topics with objectives, strands, year hints, specifications and sources. Specifications registered in `src/data/specs.ts`.
 - **Learning engine**: subject paths, ordered lessons, checkpoints, boosters, retries, hints, explanations and auto-marked question types (multiple choice, multi-select, true/false, matching, ordering, fill-in-the-blank, numeric, written and extended answers).
-- **Published content**: 31 courses with 190 complete lessons and 2,567 questions. All 31 courses have lessons for every topic. See [CURRICULUM_COVERAGE.md](CURRICULUM_COVERAGE.md).
+- **Published content**: 37 courses with 207 complete lessons and 2,836 questions. All 37 courses have lessons for every topic. See [CURRICULUM_COVERAGE.md](CURRICULUM_COVERAGE.md).
 - **Revision Centre**: spaced-repetition flashcards, due cards, mistakes practice, revision planner, revision sessions, quick quiz, revision quiz, practice, diagnostic and mock exams.
 - **Tutors and speech**: 24 original animal tutors with 8 expressions, animations, per-tutor voice hints and overrides, three voice modes and sentence-by-sentence speech with captions. Speech is never required: every line is text.
 - **Offline Atlas Tutor**: answers from the current lesson (explain, hint, practice, study plan, chat). Optional user-key AI providers (OpenAI-compatible and Google Gemini) with clear labels and automatic fallback.
@@ -25,7 +25,7 @@ Last updated: 25 December 2026. Content version: `2026.12.25`.
 
 ## Remaining work
 
-- **Content coverage**: 177 mapped courses (376 topics) still have no lessons. They are labelled "in development" in the app. Priority next courses: Scotland Third/Fourth/N4/Higher/Advanced Higher maths, Northern Ireland GCSE and post-16 maths, Wales Progression Step 1, England KS2/KS3 foundation subjects, GCSE options (psychology, sociology, PE, design and technology, art, music, drama, media, citizenship, religious studies, economics), and all A-Level courses.
+- **Content coverage**: 171 mapped courses (360 topics) still have no lessons. They are labelled "in development" in the app. Priority next courses: Scotland Third/Fourth/N4/Higher/Advanced Higher maths, Northern Ireland GCSE and post-16 maths, Wales Progression Step 1, England KS2/KS3 foundation subjects, GCSE options (psychology, sociology, PE, design and technology, art, music, drama, media, citizenship, religious studies, economics), and all A-Level courses.
 - **Human subject review**: new lessons are checked by automated content tests and self-review, but no human subject specialist has signed them off. The Studio workflow supports moving content to "Awaiting review" and "Verified".
 - **Hands-on assistive-technology testing**: screen-reader testing with NVDA, JAWS and VoiceOver on real devices has not been done. Only automated structure checks and keyboard-focused review were possible.
 - **End-to-end automated browser tests**: not set up. Browser checking was done manually.
@@ -50,11 +50,11 @@ Last updated: 25 December 2026. Content version: `2026.12.25`.
 
 | Nation | Courses | With lessons | Mapped only | Learnable topics | Total topics |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| England | 79 | 21 | 58 | 104 | 267 |
+| England | 79 | 27 | 52 | 121 | 267 |
 | Wales | 41 | 4 | 37 | 19 | 85 |
 | Scotland | 51 | 3 | 48 | 14 | 102 |
 | Northern Ireland | 37 | 3 | 34 | 14 | 74 |
-| **Total** | **208** | **31** | **177** | **151** | **528** |
+| **Total** | **208** | **37** | **171** | **168** | **528** |
 
 The in-app coverage tracker (About page and Content Studio) calculates these figures directly from the content files.
 
