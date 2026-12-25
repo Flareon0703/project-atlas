@@ -270,7 +270,7 @@ export function Profile() {
             </div>
             <div className="voice-modes" role="radiogroup" aria-label="AI provider">
               {([
-                ['offline', 'Offline Atlas Tutor', 'No key, no internet, no cost. Built from verified lesson content.'],
+                ['offline', 'Offline Atlas Tutor', 'No key, no internet, no cost. Built from published lesson content.'],
                 ['openai-compatible', 'OpenAI-compatible provider', 'Groq, OpenRouter, Ollama or another compatible endpoint. Free tiers have limits.'],
                 ['gemini', 'Google Gemini', 'Google AI Studio key. Free tier with daily limits.'],
               ] as [AiSettings['provider'], string, string][]).map(([id, label, detail]) => (

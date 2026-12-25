@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { askTutor, isOnlineAiReady } from '../../ai/service';
 import type { AiMode, PracticeItem, TutorRequest, TutorResponse } from '../../ai/types';
 import { getTutor } from '../../data/tutors';
@@ -38,6 +38,18 @@ export function TutorPanel({ tutorId, context, buttonLabel }: TutorPanelProps) {
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<PanelMessage[]>([]);
   const seq = useRef(0);
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  // Move keyboard focus into the panel when it opens so keyboard users are not stranded.
+  useEffect(() => {
+    if (!open) return undefined;
+    const timer = window.setTimeout(() => {
+      const input = panelRef.current?.querySelector<HTMLInputElement>('.tutor-panel__form input');
+      input?.focus();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [open]);
 
   const push = (msg: Omit<PanelMessage, 'id'>) => {
     seq.current += 1;
@@ -77,16 +89,34 @@ export function TutorPanel({ tutorId, context, buttonLabel }: TutorPanelProps) {
     }
   };
 
+  const closePanel = () => {
+    setOpen(false);
+    // Return focus to the floating button, which remounts after the panel closes.
+    window.setTimeout(() => fabRef.current?.focus(), 0);
+  };
+
   return (
     <>
       {!open && (
-        <button type="button" className="tutor-fab" onClick={openPanel} aria-label={buttonLabel ?? `Ask ${tutor.name}, your tutor`}>
+        <button type="button" ref={fabRef} className="tutor-fab" onClick={openPanel} aria-label={buttonLabel ?? `Ask ${tutor.name}, your tutor`}>
           <TutorFace tutorId={tutorId} size={40} />
           <span>{buttonLabel ?? `Ask ${tutor.name}`}</span>
         </button>
       )}
       {open && (
-        <aside className="tutor-panel" role="dialog" aria-modal="false" aria-label={`${tutor.name} study helper`}>
+        <aside
+          className="tutor-panel"
+          role="dialog"
+          aria-modal="false"
+          aria-label={`${tutor.name} study helper`}
+          ref={panelRef}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation();
+              closePanel();
+            }
+          }}
+        >
           <header className="tutor-panel__head">
             <div className="row">
               <TutorFace tutorId={tutorId} size={38} />
@@ -95,7 +125,7 @@ export function TutorPanel({ tutorId, context, buttonLabel }: TutorPanelProps) {
                 <div className="tiny muted">Subject tutor · {tutor.subjectLabel}</div>
               </div>
             </div>
-            <button type="button" className="icon-btn" aria-label="Close tutor panel" onClick={() => setOpen(false)}>
+            <button type="button" className="icon-btn" aria-label="Close tutor panel" onClick={closePanel}>
               <Icon name="close" size={16} />
             </button>
           </header>

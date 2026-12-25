@@ -45,7 +45,7 @@ export function About() {
           { icon: 'star' as const, t: 'Genuinely free', d: 'No subscriptions, premium tiers, paid features, ads or data selling. Every core feature runs in the browser at zero cost.' },
           { icon: 'profile' as const, t: 'No account needed', d: 'No sign-up, email or password. Progress lives in IndexedDB on your device and can be exported or deleted by you.' },
           { icon: 'check' as const, t: 'Honest coverage', d: 'Every topic and lesson carries a verification status. Unfinished content is labelled in development and never shown as a complete lesson.' },
-          { icon: 'speaker' as const, t: 'Voices that work', d: 'Browser-native text-to-speech gives each of the 24 animal tutors a distinct voice identity, with full controls and a text-only mode.' },
+          { icon: 'speaker' as const, t: 'Voices that work', d: `Browser-native text-to-speech gives each of the ${TUTORS.length} animal tutors a distinct voice identity, with full controls and a text-only mode.` },
           { icon: 'sparkle' as const, t: 'AI is optional', d: 'The offline Atlas Tutor answers from lesson content with no key and no internet. You may connect your own free AI provider; replies are clearly labelled.' },
           { icon: 'globe' as const, t: 'Four nations, done properly', d: 'Key Stages, Curriculum for Excellence levels, Progression Steps and Northern Ireland’s Key Stages are modelled separately with their own stages, subjects and qualifications.' },
         ].map((c) => (
@@ -105,7 +105,8 @@ export function About() {
               <li key={n.nation}><strong>{n.name}:</strong> {getNation(n.nation).system}. {getNation(n.nation).stages[0]?.source.label}. <span className="muted">{getNation(n.nation).notes[0]}</span></li>
             ))}
           </ul>
-          <p className="small muted mb-0">Specifications are listed with code, version note and review date ({CONTENT_VERSION}). Exam boards change specifications; where a version could not be confirmed it is marked “mapped” rather than “verified”.</p>
+          <p className="small muted">Specifications are listed with code, version note and review date ({CONTENT_VERSION}). Exam boards change specifications; where a version could not be confirmed it is marked “mapped” rather than “verified”.</p>
+          <p className="small muted mb-0"><strong>Lesson review status:</strong> every published lesson is original Atlas work, drafted with AI assistance and checked with automated integrity tests. A human subject specialist has not yet reviewed each lesson line by line, so lessons stay at “Published” rather than “Verified” until that review happens.</p>
         </section>
       </div>
 
@@ -138,6 +139,7 @@ export function About() {
           <h2>Known limitations</h2>
           <ul className="small mb-0">
             <li>Published lessons exist for a curated subset of topics. Many mapped topics and courses are in development; they are clearly labelled and cannot be opened as lessons.</li>
+            <li>Lessons are drafted with AI assistance and checked by automated tests, but no human subject specialist has yet signed off every lesson line by line. “Verified” is reserved for content that has had that review.</li>
             <li>Northern Ireland GCSE mapping currently covers CCEA only; CCEA A-Levels and other boards are in progress.</li>
             <li>BTEC, T Levels and most vocational qualifications are represented in the stage model but do not yet have mapped courses.</li>
             <li>Speech uses your browser’s voices, so voice quality, availability and exact voice names differ by device and browser. No specific voice or accent is promised.</li>
@@ -164,7 +166,7 @@ export function About() {
 
       <section className="card card--soft center">
         <h2>Small steps. Huge knowledge.</h2>
-        <p className="mb-2">Atlas exists to make excellent teaching feel calm, clear and free for every learner in the UK — at their own pace, on their own device, with 24 animal tutors cheering them on.</p>
+        <p className="mb-2">Atlas exists to make excellent teaching feel calm, clear and free for every learner in the UK — at their own pace, on their own device, with {TUTORS.length} animal tutors cheering them on.</p>
         <Link to="/learn" className="btn btn--primary btn--lg">Go to Learn</Link>
       </section>
     </div>

@@ -6,11 +6,11 @@
 - **No accounts**: learner data stays in the browser.
 - **No third-party scripts or trackers**.
 - **Optional AI keys** are stored only in this browser's settings and excluded from export files. Requests go directly from the browser to the provider the learner selected.
-- **Content Studio**: protected by a local passphrase. Only a SHA-256 hash of the passphrase is stored. The gate hides editor controls from ordinary learner navigation.
+- **Content Studio**: protected by a local passphrase. Only a hash of the passphrase is stored: SHA-256 where the Web Crypto API is available, with a non-cryptographic FNV-1a checksum fallback on insecure origins. The Studio is kept out of the learner navigation; editor links sit on the Profile and About pages.
 
 ## Known limitation: Studio protection is local
 
-The deployed site is static, so the Studio gate cannot be a real security boundary. Anyone who can run JavaScript on the page can inspect the bundled content and local overrides. The gate is a workflow guard, not server-side authentication. Do not put private or sensitive material into content files or Studio overrides.
+The deployed site is static, so the Studio gate cannot be a real security boundary. The FNV-1a fallback is not a cryptographic hash; it is only a convenience check for a local workflow gate, never for secrets. Anyone who can run JavaScript on the page can inspect the bundled content and local overrides. The gate is a workflow guard, not server-side authentication. Do not put private or sensitive material into content files or Studio overrides.
 
 ## Input handling
 

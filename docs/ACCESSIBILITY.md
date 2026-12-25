@@ -10,16 +10,16 @@ Atlas aims to meet WCAG 2.2 level AA for core learning journeys. This page recor
 - Text size control (Standard, Larger, Largest), easy-read font (Atkinson Hyperlegible) and high-contrast mode, saved locally.
 - Reduced motion: Atlas respects the device `prefers-reduced-motion` setting and has its own Reduce motion switch that stops character and particle animations.
 - Keyboard use: logical tab order, focus styles, dialogs with close buttons, forms with labels and error messages.
-- Questions use real form controls: radio-style buttons with `aria-pressed`/`role=radio`, labelled inputs, word counters with live status.
+- Questions use real form controls: option buttons with `role="radio"` and `aria-checked` (single choice), `role="checkbox"` and `aria-checked` (multi-select), labelled inputs and a word counter.
 - Speech is optional. Every spoken line is also shown as text. Voice mode can be set to "Speak when requested" or "Muted".
 - Reading support: short paragraphs, headings, worked examples, vocabulary cards and transcripts for explainer scenes.
-- Tutor panel dialog is labelled, opens on request and does not take over the page.
+- Tutor panel dialog is labelled, opens on request without taking over the page, moves focus to its question box when opened, closes with Escape, and returns focus to the floating button.
 
 ## How accessibility was checked
 
 - Manual keyboard and DOM inspection of the main pages during development with the browser tools.
-- Automated structure checks in the content tests (labels, questions, valid options).
-- Text zoom and narrow viewport checked with the browser viewport in the local preview.
+- Automated content tests check that every question is well formed (valid options, answers in range, mark schemes present, unique ids).
+- Narrow viewport and mobile layout were checked in the browser preview; the tutor button offset at mobile widths was corrected after the independent audit so it clears the two-row lesson navigation at 390 px.
 
 ## Not yet checked
 

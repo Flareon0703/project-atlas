@@ -146,7 +146,7 @@ export function Studio() {
           <div>
             <p className="page-head__eyebrow">Content Studio</p>
             <h1>{hasPass ? 'Unlock the Content Studio' : 'Set up the Content Studio'}</h1>
-            <p>The Studio is the internal editorial console for Atlas: curriculum coverage tracking, the review workflow and content-pack export. It is hidden from ordinary learner navigation and protected by a passphrase that never leaves this device.</p>
+            <p>The Studio is the internal editorial console for Atlas: curriculum coverage tracking, the review workflow and content-pack export. It is kept out of the learner navigation and protected by a local passphrase that never leaves this device; editor links sit on the Profile and About pages.</p>
           </div>
         </header>
         <div className="card studio-gate__card">

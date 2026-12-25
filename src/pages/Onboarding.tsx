@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { NationId } from '../curriculum/types';
 import { NATIONS, getNation, getYearOption, BOARD_NAMES } from '../data/nations';
-import { getTutor } from '../data/tutors';
+import { TUTORS, getTutor } from '../data/tutors';
 import { getSpec, getSpecsForCourse, getDefaultSpecId, getPathTopics, getUpcomingTopics, getSubjectFor, isQualificationCourse } from '../curriculum/catalog';
 import { getCoursesForSelection } from '../curriculum/catalog';
 import { useAtlas } from '../state/store';
@@ -137,7 +137,7 @@ export function Onboarding() {
           <div className="onboarding-features">
             {[
               { t: 'Step-by-step paths', d: 'Lessons unlock one small step at a time. Pass a topic checkpoint to move on.', c: 'sky', g: 'learn' as const },
-              { t: 'Animal tutors with voices', d: '24 original tutors, one for each subject, each with their own look, personality and voice.', c: 'peach', g: 'speaker' as const },
+              { t: 'Animal tutors with voices', d: `${TUTORS.length} original tutors for the subject areas, each with their own look, personality and voice.`, c: 'peach', g: 'speaker' as const },
               { t: 'Revision with Quill', d: 'Flashcards, quick quizzes and mock papers built from what you have actually learned.', c: 'mint', g: 'revision' as const },
               { t: 'Free forever', d: 'No subscriptions, no premium tier, no ads. Works without AI and without an account.', c: 'lilac', g: 'star' as const },
             ].map((f) => (

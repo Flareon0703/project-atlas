@@ -13,7 +13,7 @@ Live site: https://flareon0703.github.io/project-atlas/
 - **Complete lessons**: tutor introduction, explanations, worked examples, interactive widgets, practice questions, recap, auto-marked feedback and XP.
 - **Assessments**: topic checkpoints, boosters, quick quiz, revision quiz, practice, diagnostic and mock exams.
 - **Revision Centre with Quill the Hedgehog**: spaced-repetition flashcards, mistakes practice, study planner and revision sessions.
-- **24 original animal tutors** with original SVG artwork, 8 expressions, animations and per-character text-to-speech voices using the browser's Web Speech API.
+- **22 original animal tutors** with original SVG artwork, 8 expressions, animations and per-character text-to-speech voices using the browser's Web Speech API.
 - **Atlas Tutor**: an offline helper that answers only from the current lesson. You can optionally connect your own free AI key (OpenAI-compatible provider or Google Gemini); replies are labelled as AI-generated.
 - **Study tools**: learning dictionary from lesson vocabulary, formula library, atom explorer, timeline, writing workshop and notes.
 - **Gamification**: XP, levels, streaks, badges and daily challenges (without punishment mechanics).

@@ -6,6 +6,7 @@ import { findLesson, getDefaultSpecId, getSpec, getSubjectFor, getTutorFor, isLe
 import { getStage } from '../data/nations';
 import { useAtlas } from '../state/store';
 import { finishLesson, recordQuestionOutcomes, saveLessonPage, type ActionOutcome } from '../state/actions';
+import { lessonScoreRatio } from '../assessment/lessonScore';
 import { BadgeMedal } from '../components/ui/BadgeMedal';
 import { Explainer } from '../components/lesson/Explainer';
 import { Blocks } from '../components/lesson/Blocks';
@@ -20,7 +21,16 @@ import './lesson-player.css';
 
 interface Graded { question: Question; response: Response; result: MarkResult }
 
+/**
+ * Keyed wrapper: moving to another lesson remounts the player so page position, graded answers
+ * and the completion screen never leak from the previous lesson.
+ */
 export function LessonPlayer() {
+  const { courseId = '', topicId = '', lessonId = '' } = useParams();
+  return <LessonPlayerInner key={`${courseId}/${topicId}/${lessonId}`} />;
+}
+
+function LessonPlayerInner() {
   const { courseId = '', topicId = '', lessonId = '' } = useParams();
   const data = useAtlas();
   const found = findLesson(courseId, lessonId, topicId);
@@ -110,6 +120,13 @@ export function LessonPlayer() {
   const stage = getStage(course.stageId);
   const pageQuestions = page.questions ?? [];
   const isLast = pageIndex >= pageCount - 1;
+  const lessonQuestionIds = lesson.pages.flatMap((p) => (p.questions ?? []).map((q) => q.id));
+  const unansweredIds = lessonQuestionIds.filter((id) => !graded[id]);
+  const allQuestionsAnswered = unansweredIds.length === 0;
+  const pageAnswered = pageQuestions.every((q) => Boolean(graded[q.id]));
+  const firstUnansweredPage = unansweredIds.length === 0
+    ? -1
+    : lesson.pages.findIndex((p) => (p.questions ?? []).some((q) => unansweredIds.includes(q.id)));
 
   const onGraded = (q: Question, result: MarkResult, response: Response) => {
     setGraded((prev) => {
@@ -124,7 +141,7 @@ export function LessonPlayer() {
     const awarded = list.reduce((s, g) => s + g.result.awarded, 0);
     const max = list.reduce((s, g) => s + g.result.max, 0);
     const totalLessonQuestions = lesson.pages.reduce((s, p) => s + (p.questions?.length ?? 0), 0);
-    const ratio = totalLessonQuestions === 0 ? 1 : max > 0 ? awarded / max : 0.8;
+    const ratio = lessonScoreRatio({ answered: list.length, totalQuestions: totalLessonQuestions, awarded, max });
     const res = finishLesson({ courseId: course.id, topicId: topic.id, lesson, topic, course, scoreRatio: ratio });
     setOutcome(res);
     setScoreText(totalLessonQuestions > 0 ? `${Math.round(ratio * 100)}% on the lesson questions` : 'Explored every page');
@@ -135,7 +152,7 @@ export function LessonPlayer() {
     const freshPath = buildCoursePath(course, data.courses[course.id], specId);
     const topicNode = freshPath.topics.find((t) => t.topic.id === topic.id);
     const nextIsCheckpoint = Boolean(topicNode?.checkpointUnlocked && !topicNode?.checkpointPassed);
-    const nextLesson = freshPath.next && !freshPath.next.checkpoint && freshPath.next.topicId !== topic.id ? freshPath.next : undefined;
+    const nextLesson = freshPath.next && !freshPath.next.checkpoint ? freshPath.next : undefined;
     return (
       <div className="lesson-complete">
         <div className="lesson-complete__art">
@@ -292,7 +309,7 @@ export function LessonPlayer() {
         </button>
         <span className="lesson-nav__count">Page {pageIndex + 1} of {pageCount}</span>
         {isLast ? (
-          <button type="button" className="btn btn--accent btn--lg" onClick={finish}>
+          <button type="button" className="btn btn--accent btn--lg" disabled={!allQuestionsAnswered} onClick={finish}>
             Finish lesson <Icon name="check" size={20} />
           </button>
         ) : (
@@ -301,6 +318,19 @@ export function LessonPlayer() {
           </button>
         )}
       </nav>
+
+      {isLast && !allQuestionsAnswered && (
+        <p className="lesson-autosave small muted" role="status">
+          Answer every question in this lesson to finish.{' '}
+          {pageAnswered && firstUnansweredPage >= 0 ? (
+            <button type="button" className="btn btn--ghost btn--small" onClick={() => setPageIndex(firstUnansweredPage)}>
+              Go to page {firstUnansweredPage + 1} <Icon name="arrowRight" size={14} />
+            </button>
+          ) : (
+            'Answer the questions on this page first.'
+          )}
+        </p>
+      )}
 
       <p className="lesson-autosave small muted"><Icon name="check" size={14} /> Your page is saved automatically on this device.</p>
 

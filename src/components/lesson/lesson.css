@@ -206,8 +206,8 @@
   .tutor-fab, .tutor-panel { bottom: 104px; right: 22px; }
 }
 @media (max-width: 560px) {
-  .tutor-panel { right: 8px; left: 8px; width: auto; bottom: 96px; max-height: calc(100vh - 118px); }
-  .tutor-fab { bottom: 96px; right: 10px; }
+  .tutor-panel { right: 8px; left: 8px; width: auto; bottom: 128px; max-height: calc(100vh - 150px); }
+  .tutor-fab { bottom: 128px; right: 10px; }
   .lesson-questions .qcard { padding: 14px; }
   .q-tf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

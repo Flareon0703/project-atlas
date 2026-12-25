@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { markQuestion, scoreResponses, parseNumeric, marksForQuestion, emptyResponse, isAnswered } from './mark';
+import { lessonScoreRatio } from './lessonScore';
 import type { ExtendedQuestion, FillQuestion, MatchQuestion, McqQuestion, MultiQuestion, NumericQuestion, OrderQuestion, WrittenQuestion } from '../content/types';
 
 const base = { explanation: 'Because that is the rule.' };
@@ -180,5 +181,18 @@ describe('scoreResponses and helpers', () => {
     expect(isAnswered(fill, { type: 'fill', values: ['sun', ''] })).toBe(true);
     expect(isAnswered(tf, { type: 'truefalse', value: false })).toBe(true);
     expect(isAnswered(written, emptyResponse(written))).toBe(false);
+  });
+
+  it('never awards lesson credit when questions are skipped', () => {
+    // No questions answered: no percentage, no credit (the old default of 0.8 is gone).
+    expect(lessonScoreRatio({ answered: 0, totalQuestions: 4, awarded: 0, max: 0 })).toBe(0);
+    expect(lessonScoreRatio({ answered: 0, totalQuestions: 1, awarded: 0, max: 0 })).toBe(0);
+    // A skipped question invalidates the ratio even if the answered ones were right.
+    expect(lessonScoreRatio({ answered: 3, totalQuestions: 4, awarded: 3, max: 3 })).toBe(0);
+    // All questions answered: the honest ratio of awarded to available marks.
+    expect(lessonScoreRatio({ answered: 2, totalQuestions: 2, awarded: 1, max: 2 })).toBe(0.5);
+    expect(lessonScoreRatio({ answered: 3, totalQuestions: 3, awarded: 4, max: 4 })).toBe(1);
+    // A lesson with no questions at all counts as explored.
+    expect(lessonScoreRatio({ answered: 0, totalQuestions: 0, awarded: 0, max: 0 })).toBe(1);
   });
 });

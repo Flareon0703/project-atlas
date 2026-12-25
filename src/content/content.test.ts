@@ -7,7 +7,7 @@ import { SUBJECT_MAP } from '../data/subjects';
 import { NATIONS } from '../data/nations';
 import { LEARNABLE_STATUSES, STATUS_ORDER, type VerificationStatus } from '../curriculum/types';
 import { getPathTopics } from '../curriculum/catalog';
-import { overallCoverage } from '../curriculum/coverage';
+import { courseCoverage, overallCoverage } from '../curriculum/coverage';
 
 const stageIds = new Set(NATIONS.flatMap((n) => n.stages.map((s) => `${n.id}:${s.id}`)));
 
@@ -186,5 +186,12 @@ describe('curriculum catalogue integrity', () => {
     expect(readyLessons).toBeGreaterThan(20);
     expect(mappedTopics).toBeGreaterThan(cov.reduce((s, n) => s + n.learnableTopics, 0));
     expect(getPathTopics(COURSES.find((c) => c.topics.some((t) => t.lessons.length > 0)) as (typeof COURSES)[number]).length).toBeGreaterThan(0);
+    // A course that has lessons must give every one of its topics learnable lessons.
+    for (const c of COURSES) {
+      const cov = courseCoverage(c);
+      if (cov.learnableLessons > 0) {
+        expect(cov.mappedTopics, `${c.id} has mapped-only topics inside a course with lessons`).toBe(0);
+      }
+    }
   });
 });
