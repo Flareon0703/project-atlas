@@ -1,0 +1,10 @@
+{
+  "name": "Project Atlas",
+  "short_name": "Atlas",
+  "description": "A free UK learning platform for every nation and stage. Small steps. Huge knowledge.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eaf4ff",
+  "theme_color": "#2f6fe4",
+  "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

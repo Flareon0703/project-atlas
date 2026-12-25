@@ -1,0 +1,141 @@
+.visual {
+  margin: 18px 0;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--c-surface, #ffffff);
+  border: 2px solid var(--c-line, #e3e9f5);
+}
+
+.visual__stage {
+  display: flex;
+  justify-content: center;
+  background: #f7faff;
+  border-radius: var(--radius-md, 14px);
+  padding: 10px;
+}
+
+.visual__svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.visual__svg--narrow {
+  max-width: 260px;
+}
+
+.visual figcaption {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--c-ink-soft, #4b5678);
+  text-align: center;
+}
+
+.visual__controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  border: 2px solid #c9d8f5;
+  background: #ffffff;
+  color: #26365f;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.pill-btn--active,
+.pill-btn[aria-pressed='true'] {
+  background: #3e7bfa;
+  border-color: #3e7bfa;
+  color: #ffffff;
+}
+
+.particles circle {
+  transition: opacity 0.2s;
+}
+
+.particles--gas circle {
+  animation: particle-drift 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes particle-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(9px, -7px); }
+  100% { transform: translate(-7px, 6px); }
+}
+
+[data-reduced-motion='true'] .particles--gas circle {
+  animation: none;
+}
+
+.cell-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.cell-chip {
+  border: 1.5px solid #c9d8f5;
+  background: #ffffff;
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 3px 8px;
+  font-weight: 700;
+  color: #26365f;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cell-chip--on {
+  background: #3e7bfa;
+  border-color: #3e7bfa;
+  color: #ffffff;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 4px solid #c9d8f5;
+  display: grid;
+  gap: 14px;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3e7bfa;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #c9d8f5;
+}
+
+.timeline__when {
+  font-weight: 800;
+  color: #1d2b56;
+  font-size: 0.95rem;
+}
+
+.timeline__text {
+  color: #36426a;
+  line-height: 1.45;
+}

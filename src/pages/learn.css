@@ -1,0 +1,17 @@
+/* Learn: the learner's subject list. */
+
+.learn { display: flex; flex-direction: column; gap: 14px; }
+
+.learn-card { border-left: 8px solid var(--sc, var(--c-primary)); padding: 0; overflow: hidden; }
+.learn-card__band { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 16px 18px 10px; background: linear-gradient(90deg, var(--ss, #eef4ff) 0%, transparent 70%); }
+.learn-card__band .grow { min-width: min(100%, 240px); }
+.learn-card__title { font-size: clamp(1.15rem, 2.2vw, 1.4rem); margin: 6px 0 2px; }
+.learn-card__spec { margin: 0; padding: 8px 18px; background: var(--c-surface-soft); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+.learn-card__body { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 14px 18px 18px; }
+.learn-card__body .grow { min-width: min(100%, 260px); }
+.learn-card__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .learn-card__actions { width: 100%; }
+  .learn-card__actions .btn { flex: 1; justify-content: center; }
+}

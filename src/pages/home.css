@@ -1,0 +1,50 @@
+/* Home dashboard. */
+
+.home { display: flex; flex-direction: column; gap: 16px; }
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #eaf4ff 0%, #f6f9ff 55%, #fff4e2 100%);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px, 3vw, 30px);
+  border: 2px solid #d7e6fb;
+  overflow: hidden;
+}
+.home-hero__copy { flex: 1; min-width: min(100%, 300px); }
+.home-hero__copy h1 { font-size: clamp(1.55rem, 3.4vw, 2.2rem); margin-bottom: 6px; }
+.home-hero__lead { color: var(--c-ink-soft); font-weight: 700; margin-bottom: 14px; }
+.home-hero__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.home-hero__art { flex: none; margin: 0 auto; filter: drop-shadow(0 10px 14px rgba(31, 49, 95, 0.14)); }
+
+.home-stats { margin-top: 2px; }
+
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+
+.continue-card { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px; border-radius: 20px; background: var(--c-surface-soft); border: 1.5px solid var(--c-line); }
+.continue-card .grow { min-width: min(100%, 220px); }
+.continue-card h3 { font-size: 1.05rem; }
+
+.subject-tile { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 18px; background: var(--tile, #eef4ff); text-decoration: none; color: var(--c-ink); border: 2px solid transparent; transition: border-color 0.14s, transform 0.14s; }
+.subject-tile:hover { border-color: #b7cdf6; transform: translateY(-1px); }
+
+.activity-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.activity-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--c-line); font-size: 0.94rem; }
+.activity-list li:last-child { border-bottom: 0; }
+.activity-list__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c-primary); flex: none; }
+.activity-list__when { white-space: nowrap; }
+
+.home-challenge { border-top: 5px solid #f6b93b; }
+.home-quill { border: 2px solid #bfeae6; }
+
+@media (max-width: 980px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .home-hero__art { order: -1; margin: 0 auto -8px; }
+  .home-hero__art svg { width: 132px; height: auto; }
+  .continue-card > .btn { width: 100%; }
+}

@@ -1,0 +1,173 @@
+/* Atlas tutor character animation system.
+   Animations are restrained and always disabled for learners who prefer reduced motion. */
+
+.atlas-char {
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+
+.atlas-char .char-head,
+.atlas-char .char-anim--body,
+.atlas-char .char-anim--head,
+.atlas-char .char-mouth-open,
+.atlas-char .char-arm--raised,
+.atlas-char .char-sparkle {
+  transform-box: fill-box;
+}
+
+.atlas-char .char-head {
+  transform-origin: 50% 100%;
+}
+
+.atlas-char .char-anim--body {
+  transform-origin: 50% 100%;
+}
+
+/* Idle: a gentle breathing sway */
+.atlas-char--idle .char-anim--body {
+  animation: char-sway 4.2s ease-in-out infinite;
+}
+.atlas-char--idle .char-head {
+  animation: char-tilt-soft 5.6s ease-in-out infinite;
+}
+
+/* Speaking: mouth animates, head nods */
+.atlas-char--speaking .char-mouth-open {
+  transform-origin: 50% 30%;
+  animation: char-talk 0.32s ease-in-out infinite alternate;
+}
+.atlas-char--speaking .char-head {
+  animation: char-nod 0.9s ease-in-out infinite;
+}
+
+/* Explaining: raised arm + slow nod */
+.atlas-char--explaining .char-arm--raised {
+  transform-origin: 20% 100%;
+  animation: char-wave-arm 1.6s ease-in-out infinite alternate;
+}
+.atlas-char--explaining .char-mouth-open {
+  transform-origin: 50% 30%;
+  animation: char-talk 0.42s ease-in-out infinite alternate;
+}
+.atlas-char--explaining .char-head {
+  animation: char-nod 1.8s ease-in-out infinite;
+}
+
+/* Thinking: tilted head */
+.atlas-char--thinking .char-head {
+  transform: rotate(-5deg);
+}
+
+/* Happy: little bounce */
+.atlas-char--happy .char-anim--body {
+  animation: char-bounce 1.1s ease-in-out infinite;
+}
+
+/* Excited: bigger bounce with sparkles */
+.atlas-char--excited .char-anim--body {
+  animation: char-bounce 0.7s ease-in-out infinite;
+}
+.atlas-char--excited .char-sparkle {
+  animation: char-twinkle 1.1s ease-in-out infinite;
+}
+.atlas-char--excited .char-sparkle--2 {
+  animation-delay: 0.25s;
+}
+.atlas-char--excited .char-sparkle--3 {
+  animation-delay: 0.5s;
+}
+
+/* Celebration */
+.atlas-char--celebration .char-anim--body {
+  animation: char-cheer 0.8s ease-in-out infinite;
+}
+.atlas-char--celebration .char-sparkle {
+  animation: char-twinkle 0.8s ease-in-out infinite;
+}
+.atlas-char--celebration .char-sparkle--2 {
+  animation-delay: 0.2s;
+}
+.atlas-char--celebration .char-sparkle--3 {
+  animation-delay: 0.4s;
+}
+
+/* Supportive: gentle nod */
+.atlas-char--supportive .char-head {
+  animation: char-support 2.2s ease-in-out infinite;
+}
+
+.tutor-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  line-height: 0;
+}
+
+@keyframes char-sway {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.2px) scale(1.01); }
+}
+@keyframes char-tilt-soft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.6deg); }
+}
+@keyframes char-nod {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(1.6px) rotate(1.4deg); }
+}
+@keyframes char-talk {
+  0% { transform: scaleY(0.45); }
+  100% { transform: scaleY(1); }
+}
+@keyframes char-wave-arm {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-16deg); }
+}
+@keyframes char-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+  60% { transform: translateY(0); }
+}
+@keyframes char-cheer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(-2deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-8px) rotate(2deg); }
+}
+@keyframes char-support {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes char-twinkle {
+  0%, 100% { transform: scale(0.7); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Reduced motion: the learner setting and the OS preference both stop animation */
+[data-reduced-motion='true'] .atlas-char .char-head,
+[data-reduced-motion='true'] .atlas-char .char-anim--body,
+[data-reduced-motion='true'] .atlas-char .char-mouth-open,
+[data-reduced-motion='true'] .atlas-char .char-arm--raised,
+[data-reduced-motion='true'] .atlas-char .char-sparkle {
+  animation: none !important;
+}
+[data-reduced-motion='true'] .atlas-char--thinking .char-head {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-char .char-head,
+  .atlas-char .char-anim--body,
+  .atlas-char .char-mouth-open,
+  .atlas-char .char-arm--raised,
+  .atlas-char .char-sparkle {
+    animation: none !important;
+  }
+  .atlas-char--thinking .char-head {
+    transform: none;
+  }
+}

@@ -1,0 +1,95 @@
+/* Shared Atlas components: tutor speech bubbles, chips, badges, toasts. */
+
+.tutor-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 14px 0;
+}
+.tutor-line__art { flex: none; margin-bottom: -6px; }
+.tutor-line__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--c-surface);
+  border: 2px solid var(--c-line);
+  border-radius: 20px 20px 20px 6px;
+  padding: 12px 16px 14px;
+  box-shadow: var(--shadow-card);
+}
+.tutor-line__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.tutor-line__who { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.tutor-line__who strong { font-family: var(--font-head); font-size: 1rem; }
+.tutor-line__who span { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c-ink-soft); }
+.tutor-line__text { margin: 0; font-size: 1.02rem; line-height: 1.5; overflow-wrap: anywhere; }
+.tutor-line__status { margin: 6px 0 0; font-size: 0.8rem; font-weight: 700; color: var(--c-ink-soft); }
+
+.speech-controls { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.speech-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 2px solid #c7dafc;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+.speech-btn:hover { background: #d4e4ff; }
+.speech-btn--icon { padding: 6px 7px; }
+[data-contrast='high'] .speech-btn { border-color: #000; }
+
+@media (max-width: 560px) {
+  .tutor-line { gap: 6px; }
+  .tutor-line__bubble { padding: 10px 12px 12px; }
+}
+
+/* Speech buttons used outside TutorLine (e.g. revision cards, AI panel) */
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff1c9;
+  color: #6b4700;
+  border: 1px solid #f0d48f;
+}
+.ai-badge--offline { background: #e9f9ef; color: #17663b; border-color: #b9e8cb; }
+
+/* Toast container uses global styles in base.css */
+.toast-stack { pointer-events: none; }
+.toast { pointer-events: auto; }
+.toast__close { background: transparent; border: 0; color: #fff; padding: 2px; display: inline-flex; }
+
+/* Generic hero band */
+.hero {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 40px);
+  background: linear-gradient(180deg, #4c8dff 0%, #7fb3ff 62%, #bfe0ff 100%);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+.hero h1, .hero h2 { color: #fff; }
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+}
+.hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 52, 120, 0.28) 0%, rgba(23, 52, 120, 0.05) 45%, rgba(23, 52, 120, 0.38) 100%); }
+.hero__content { position: relative; z-index: 1; }
+.step-dots { display: flex; gap: 8px; align-items: center; justify-content: center; }
+.step-dot { width: 10px; height: 10px; border-radius: 50%; background: #c9d9f3; }
+.step-dot--on { background: var(--c-primary); width: 26px; border-radius: 999px; }
+.step-dot--done { background: #7fb3ff; }
+[data-contrast='high'] .step-dot { border: 1px solid #000; }

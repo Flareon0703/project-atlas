@@ -1,0 +1,29 @@
+/* Explore Mode: browse every nation, stage and subject. */
+
+.explore { display: flex; flex-direction: column; gap: 14px; }
+
+.explore-controls { display: flex; flex-direction: column; gap: 12px; }
+.explore-controls .tabs { flex-wrap: wrap; }
+
+.explore-grid { margin-top: 4px; }
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: linear-gradient(170deg, var(--es, #eef4ff) 0%, #ffffff 42%);
+  border: 2px solid var(--c-line);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+.explore-card__title { font-size: 1.08rem; margin: 2px 0 0; line-height: 1.3; }
+.explore-card__desc { margin: 0; flex: 1; }
+.explore-card__topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-pill { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 1.5px solid var(--c-line); color: #33406a; }
+.topic-pill--more { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+.explore-card__foot { margin-top: 2px; }
+
+@media (max-width: 560px) {
+  .explore-card__foot .btn { width: 100%; justify-content: center; }
+}

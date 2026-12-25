@@ -1,0 +1,14 @@
+/* About page. */
+
+.about { display: flex; flex-direction: column; }
+
+.about-promise { display: flex; flex-direction: column; gap: 6px; }
+.about-promise__icon { width: 42px; height: 42px; border-radius: 14px; background: var(--c-primary-soft); color: var(--c-primary-dark); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+.about-promise h2 { font-size: 1.1rem; margin: 0; }
+.about-promise p { font-size: 0.93rem; }
+
+.status-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.status-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding-bottom: 8px; border-bottom: 1px dashed var(--c-line); }
+.status-list li:last-child { border-bottom: 0; }
+
+.about code { background: #eef3fb; padding: 1px 6px; border-radius: 6px; font-size: 0.88em; overflow-wrap: anywhere; }

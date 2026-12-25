@@ -1,0 +1,22 @@
+/* Content Studio: editorial console. */
+
+.studio, .studio-gate { display: flex; flex-direction: column; gap: 14px; }
+.studio-gate { max-width: 860px; margin: 0 auto; }
+.studio-gate__card { display: flex; flex-direction: column; gap: 14px; }
+
+.studio-table { max-height: 520px; overflow: auto; border: 1.5px solid var(--c-line); border-radius: 14px; }
+.studio-table .table { margin: 0; }
+.studio-table thead th { position: sticky; top: 0; z-index: 1; }
+
+.studio .table-wrap { overflow-x: auto; }
+.studio .table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.studio .table th, .studio .table td { padding: 8px 10px; border-bottom: 1px solid var(--c-line); text-align: left; vertical-align: top; }
+.studio .table thead th { background: #eef4ff; font-weight: 800; white-space: nowrap; }
+.studio .table tbody tr:last-child td, .studio .table tbody tr:last-child th { border-bottom: 0; }
+
+.studio-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 0.95rem; }
+.studio-limits { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 0.95rem; }
+
+@media (max-width: 700px) {
+  .studio .page-head { flex-direction: column; align-items: flex-start; }
+}
