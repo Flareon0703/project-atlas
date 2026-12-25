@@ -17,12 +17,11 @@ Last updated: 25 December 2026. Content version: `2026.12.25`.
 - **Local data**: IndexedDB storage with localStorage and memory fallback, autosave, export, import, reset, curriculum settings.
 - **Content Studio**: local passphrase gate (SHA-256 hash stored locally), coverage tracker, review workflow with eight verification statuses, content-pack export and editor guide.
 - **Documentation**: this folder plus README.
-- **Deployment workflow**: `.github/workflows/deploy.yml` builds, tests and publishes `dist/` to GitHub Pages.
+- **Deployment**: published on GitHub Pages at https://flareon0703.github.io/project-atlas/ by the `Deploy to GitHub Pages` workflow (run 1 succeeded on 25 December 2026). The live site was opened and checked: onboarding completed end to end to the Home dashboard, and the lesson `#/learn/eng-ks2-maths/fractions/fractions-understanding` loaded with no console errors.
 
 ## Current work
 
-- Deployment to GitHub Pages (see [DEPLOYMENT.md](DEPLOYMENT.md) for the status recorded at release time).
-- Independent audit of the finished build.
+- Independent audit of the finished build and content expansion beyond the 31 complete courses.
 
 ## Remaining work
 
