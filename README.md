@@ -76,4 +76,4 @@ public/         static assets (original illustrations, favicon, manifest)
 
 ## Honest status
 
-Atlas maps 208 courses across the four nations. 37 of them have complete, learnable lessons (207 lessons, 2,836 questions). The other 171 courses are curriculum-mapped only and are shown in the app as "in development" with no lessons. Coverage is never presented as complete when it is not. See [docs/CURRICULUM_COVERAGE.md](docs/CURRICULUM_COVERAGE.md).
+Atlas maps 208 courses across the four nations. All 208 courses now have published lessons: 528 topics, 567 lessons and 7,156 questions. The 37 original courses keep their full lessons; the other 171 mapped-only courses (360 topics) were given new lessons in December 2026, with one lesson per topic. Every lesson is still at "Published" and needs human subject review. Coverage is never presented as verified when it is not. See [docs/CURRICULUM_COVERAGE.md](docs/CURRICULUM_COVERAGE.md).

@@ -1,4 +1,5 @@
 import type { Course } from './types';
+import { applyExpansions } from './expansions';
 import { engKs2Maths } from './maths-ks2';
 import { engKs3Maths } from './maths-ks3';
 import { engKs4Maths } from './maths-gcse';
@@ -73,8 +74,8 @@ const SUPERSEDED_SKELETONS = new Set([
 
 const notSuperseded = (c: Course): boolean => !SUPERSEDED_SKELETONS.has(c.id);
 
-/** The complete Atlas course catalogue. New courses can be added here without changing the app. */
-export const COURSES: Course[] = [
+/** The raw course catalogue. Expansion files in ./expansions replace mapped-only topics with full lessons. */
+const RAW_COURSES: Course[] = [
   // England (published)
   engKs2Maths,
   engKs2English,
@@ -144,6 +145,9 @@ export const COURSES: Course[] = [
   ...niKs4Courses,
   ...niPost16SkeletonCourses,
 ];
+
+/** The complete Atlas course catalogue: skeleton and published courses with all expansions applied. */
+export const COURSES: Course[] = applyExpansions(RAW_COURSES);
 
 export const CONTENT_VERSION = '2026.12.25';
 

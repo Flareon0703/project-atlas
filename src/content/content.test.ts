@@ -178,13 +178,17 @@ describe('curriculum catalogue integrity', () => {
     expect(totalCourses).toBe(COURSES.length);
     for (const n of cov) {
       expect(n.learnableLessons, n.name).toBeGreaterThanOrEqual(0);
-      expect(n.learnableTopics, n.name).toBeLessThanOrEqual(n.mappedTopics);
+      expect(n.learnableTopics, n.name).toBeGreaterThan(0);
+      expect(n.mappedTopics, n.name).toBeGreaterThanOrEqual(0);
+      expect(n.publishedCourses + n.mappedCourses, n.name).toBe(n.courses);
     }
-    // Ready content exists for learners, and it is a small subset of the mapped catalogue.
+    // Ready content exists for learners, and every topic is counted as either learnable or mapped only.
     const readyLessons = cov.reduce((s, n) => s + n.learnableLessons, 0);
-    const mappedTopics = cov.reduce((s, n) => s + n.mappedTopics, 0);
+    const mappedOnlyTopics = cov.reduce((s, n) => s + n.mappedTopics, 0);
+    const learnableTopics = cov.reduce((s, n) => s + n.learnableTopics, 0);
+    const totalTopics = COURSES.reduce((s, c) => s + c.topics.length, 0);
     expect(readyLessons).toBeGreaterThan(20);
-    expect(mappedTopics).toBeGreaterThan(cov.reduce((s, n) => s + n.learnableTopics, 0));
+    expect(learnableTopics + mappedOnlyTopics).toBe(totalTopics);
     expect(getPathTopics(COURSES.find((c) => c.topics.some((t) => t.lessons.length > 0)) as (typeof COURSES)[number]).length).toBeGreaterThan(0);
     // A course that has lessons must give every one of its topics learnable lessons.
     for (const c of COURSES) {

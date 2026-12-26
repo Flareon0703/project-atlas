@@ -138,7 +138,7 @@ export function About() {
         <section className="card">
           <h2>Known limitations</h2>
           <ul className="small mb-0">
-            <li>Published lessons exist for a curated subset of topics. Many mapped topics and courses are in development; they are clearly labelled and cannot be opened as lessons.</li>
+            <li>Published lessons now exist for every mapped course and topic. Many topics have one lesson only, and some mapped topics are covered in less depth than others.</li>
             <li>Lessons are drafted with AI assistance and checked by automated tests, but no human subject specialist has yet signed off every lesson line by line. “Verified” is reserved for content that has had that review.</li>
             <li>Northern Ireland GCSE mapping currently covers CCEA only; CCEA A-Levels and other boards are in progress.</li>
             <li>BTEC, T Levels and most vocational qualifications are represented in the stage model but do not yet have mapped courses.</li>
