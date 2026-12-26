@@ -423,7 +423,7 @@ export const expE2: TopicExpansion[] = [
       },
       booster: [
         mcq('xq-ks1-dt-evaluate-b1', 'Which question helps you evaluate a product?', ['Is it the right colour for me?', 'Does it do the job it is made for?', 'Is it the most expensive?', 'Does it come in a big box?'], 1, 'Evaluating means checking whether the product works for its purpose.'),
-        tf('xq-ks1-dt-evaluate-b2', 'You should wash your hands before you prepare food.', true, 'Yes. Wash your hands first to keep food clean and safe.'),
+        tf('xq-ks1-dt-evaluate-b2', 'A chair with one short leg is strong and safe to sit on.', false, 'A chair with one short leg wobbles. It needs a strong repair, such as a brace or a new leg.'),
       ],
     },
   },

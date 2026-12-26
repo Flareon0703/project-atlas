@@ -8,6 +8,7 @@ import { NATIONS } from '../data/nations';
 import { LEARNABLE_STATUSES, STATUS_ORDER, type VerificationStatus } from '../curriculum/types';
 import { getPathTopics } from '../curriculum/catalog';
 import { courseCoverage, overallCoverage } from '../curriculum/coverage';
+import { EXPANSIONS } from './expansions';
 
 const stageIds = new Set(NATIONS.flatMap((n) => n.stages.map((s) => `${n.id}:${s.id}`)));
 
@@ -168,6 +169,22 @@ describe('curriculum catalogue integrity', () => {
         expect(t.checkpoint.passMark, `${c.id}/${t.id} passMark`).toBeGreaterThan(0);
         expect(t.checkpoint.passMark, `${c.id}/${t.id} passMark`).toBeLessThanOrEqual(100);
       }
+    }
+  });
+
+  it('every expansion entry replaces a mapped topic in the catalogue', () => {
+    const coursesById = new Map(COURSES.map((c) => [c.id, c]));
+    const seen = new Set<string>();
+    for (const e of EXPANSIONS) {
+      const key = `${e.courseId}/${e.topic.id}`;
+      expect(seen.has(key), `duplicate expansion entry ${key}`).toBe(false);
+      seen.add(key);
+      const course = coursesById.get(e.courseId);
+      expect(course, `expansion course ${e.courseId}`).toBeTruthy();
+      const topic = course?.topics.find((t) => t.id === e.topic.id);
+      expect(topic, `expansion topic ${key}`).toBeTruthy();
+      expect(topic?.description, `expansion not applied ${key}`).toBe(e.topic.description);
+      expect(topic?.lessons.some((l) => LEARNABLE_STATUSES.includes(l.status)), `expansion has no learnable lesson ${key}`).toBe(true);
     }
   });
 

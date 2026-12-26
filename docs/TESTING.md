@@ -7,11 +7,11 @@ Last run: 26 December 2026.
 | Command | Result |
 | --- | --- |
 | `npx tsc --noEmit` | Pass, 0 errors |
-| `npm test` (Vitest 5) | Pass, 9 test files, 102 tests, all pass |
-| `npm run build` | Pass, production build written to `dist/` (single JavaScript bundle about 4.7 MB, roughly 1.3 MB compressed) |
+| `npm test` (Vitest 5) | Pass, 9 test files, 103 tests, all pass |
+| `npm run build` | Pass, production build written to `dist/` (single JavaScript bundle about 4.7 MB, roughly 1.33 MB compressed) |
 
 The test suite covers:
-- `src/content/content.test.ts` course and content integrity: unique course, lesson and question ids across all 208 courses; valid tutors, subjects, stages, statuses and specifications; published lessons are complete; questions are internally consistent; checkpoints only exist on topics with lessons; coverage is counted honestly for all four nations (learnable topics plus mapped-only topics equals all 528 topics, and no course with lessons has a mapped-only topic).
+- `src/content/content.test.ts` course and content integrity: unique course, lesson and question ids across all 208 courses; valid tutors, subjects, stages, statuses and specifications; published lessons are complete; questions are internally consistent; checkpoints only exist on topics with lessons; every expansion entry replaces a real mapped topic with a learnable lesson; coverage is counted honestly for all four nations (learnable topics plus mapped-only topics equals all 528 topics, and no course with lessons has a mapped-only topic).
 - `src/assessment/mark.test.ts` marking for every question type, partial credit, written-answer guidance, and lesson scoring (`lessonScoreRatio`: skipped questions never earn credit; a lesson with no questions counts as explored).
 - `src/revision/srs.test.ts` spaced-repetition scheduling.
 - `src/gamification/xp.test.ts` XP, levels and streaks.
@@ -27,6 +27,7 @@ The 360 topics added in `src/content/expansions/` were checked before the full t
 - A structural script over the built catalogue confirmed 208 courses, 208 with lessons, 528 learnable topics, 0 mapped-only topics, 567 lessons, 7,156 questions and 0 duplicate question ids.
 - Per-file checks of the expansion modules confirmed that topic ids, titles, strands, kinds and objectives match the mapped catalogue records; each new topic has four pages (teach, example, practice, quiz), a valid checkpoint and booster, valid answer indexes and permutations, and lowercase fill answers.
 - `npx tsc --noEmit` reports 0 errors, including unused-import errors in the expansion files.
+- Expansion MCQ and multi-select options are shuffled deterministically by question id when the catalogue loads, so correct answers are spread across all four option positions. Measured after the shuffle: 374 / 421 / 346 / 338 correct answers at positions 1–4 across 1,479 MCQs, with every answer index still valid.
 
 ## Browser checks (local preview, Chromium)
 
@@ -57,4 +58,5 @@ After the independent audit, these fixes were checked in the browser preview:
 - Screen readers (NVDA, JAWS, VoiceOver, TalkBack) and real mobile devices.
 - Automated end-to-end browser tests (Playwright or similar) are not configured.
 - Load and performance testing; the 4.7 MB single bundle has not been benchmarked on slow devices or slower connections.
+- True/false balance in expansion questions: about 77% of the new true/false statements are true, so a learner who always picks True would score above chance on those items.
 - Server-side security testing (no server exists).

@@ -641,7 +641,7 @@ export const expE10: TopicExpansion[] = [
             }),
             pg('p16-french-culture-4', 'quiz', 'Check and recap', {
               questions: [
-                mcq('xq-p16-french-culture-q1', 'Which sentence best analyses a technique rather than retelling the plot?', ['Le personnage va au marché.', 'Le film dure deux heures.', 'Le réalisateur utilise un cadrage serré pour montrer la peur du personnage.', 'Il y a beaucoup de personnages.'], 2, 'The third option names a technique (framing) and explains its effect (showing fear).'),
+                mcq('xq-p16-french-culture-q1', 'Which sentence best analyses a technique rather than retelling the plot?', ['Le personnage va au marché.', 'Le film dure deux heures.', 'Le réalisateur utilise un cadrage serré pour montrer la peur du personnage.', 'Il y a beaucoup de personnages.'], 2, 'The sentence about framing names a technique and explains its effect (showing fear).'),
                 match('xq-p16-french-culture-q2', 'Match each French term to its meaning.', ['le montage', 'le cadrage', 'la métaphore'], ['a comparison that describes one thing as another', 'editing: how shots are joined', 'framing: what the camera includes in a shot'], [1, 2, 0], '« Le montage » is editing, « le cadrage » is framing, and « la métaphore » is a metaphor.'),
                 fill('xq-p16-french-culture-q3', 'To link two points, write: « En [[1]], le réalisateur utilise la musique pour créer du suspense. » (Furthermore)', [['outre']], '« En outre » means furthermore and links two points.'),
               ],
@@ -724,7 +724,7 @@ export const expE10: TopicExpansion[] = [
             }),
             pg('p16-french-project-4', 'quiz', 'Check and recap', {
               questions: [
-                mcq('xq-p16-french-project-q1', 'Which is the best research question?', ['La France', 'La nourriture est bonne.', 'Comment le cinéma francophone influence-t-il l’identité des jeunes ?', 'Pourquoi est-ce que tout le monde aime le cinéma ?'], 2, 'The third option is focused, analytical and can be answered with evidence.'),
+                mcq('xq-p16-french-project-q1', 'Which is the best research question?', ['La France', 'La nourriture est bonne.', 'Comment le cinéma francophone influence-t-il l’identité des jeunes ?', 'Pourquoi est-ce que tout le monde aime le cinéma ?'], 2, 'The best research question is focused, analytical and can be answered with evidence.'),
                 order('xq-p16-french-project-q2', 'Put the stages of the project into the best order.', ['Prepare the presentation and glossary', 'Present and discuss your findings', 'Choose a subject and research question', 'Collect sources and take notes'], [2, 3, 0, 1], 'First choose a subject and question, then collect sources, then prepare the presentation, then present and discuss it.'),
                 fill('xq-p16-french-project-q3', 'Complete: « Selon mes [[1]], la musique francophone est très populaire chez les jeunes. » (research)', [['recherches']], '« Les recherches » means research. « Selon mes recherches » means according to my research.'),
               ],
@@ -891,7 +891,7 @@ export const expE10: TopicExpansion[] = [
             }),
             pg('p16-spanish-culture-4', 'quiz', 'Check and recap', {
               questions: [
-                mcq('xq-p16-spanish-culture-q1', 'Which sentence best analyses a technique rather than retelling the plot?', ['El personaje va al mercado.', 'La película dura dos horas.', 'El director utiliza un plano corto para mostrar el miedo del personaje.', 'Hay muchos personajes.'], 2, 'The third option names a technique (a close shot) and explains its effect (showing fear).'),
+                mcq('xq-p16-spanish-culture-q1', 'Which sentence best analyses a technique rather than retelling the plot?', ['El personaje va al mercado.', 'La película dura dos horas.', 'El director utiliza un plano corto para mostrar el miedo del personaje.', 'Hay muchos personajes.'], 2, 'The sentence about a close shot names a technique and explains its effect (showing fear).'),
                 match('xq-p16-spanish-culture-q2', 'Match each Spanish term to its meaning.', ['el montaje', 'el plano', 'la metáfora'], ['a comparison that describes one thing as another', 'editing: how shots are joined', 'a shot: what the camera records in one take'], [1, 2, 0], '« El montaje » is editing, « el plano » is a shot, and « la metáfora » is a metaphor.'),
                 fill('xq-p16-spanish-culture-q3', 'To add another point, write: « [[1]], el director utiliza la música para crear suspense. » (Furthermore)', [['además', 'ademas']], '« Además » means furthermore and adds another point.'),
               ],
@@ -974,7 +974,7 @@ export const expE10: TopicExpansion[] = [
             }),
             pg('p16-spanish-project-4', 'quiz', 'Check and recap', {
               questions: [
-                mcq('xq-p16-spanish-project-q1', 'Which is the best research question?', ['España', 'La comida es buena.', '¿Cómo influye el cine hispanoamericano en la identidad de los jóvenes?', '¿Por qué le gusta el cine a todo el mundo?'], 2, 'The third option is focused, analytical and can be answered with evidence.'),
+                mcq('xq-p16-spanish-project-q1', 'Which is the best research question?', ['España', 'La comida es buena.', '¿Cómo influye el cine hispanoamericano en la identidad de los jóvenes?', '¿Por qué le gusta el cine a todo el mundo?'], 2, 'The best research question is focused, analytical and can be answered with evidence.'),
                 order('xq-p16-spanish-project-q2', 'Put the stages of the project into the best order.', ['Prepare the presentation and glossary', 'Present and discuss your findings', 'Choose a subject and research question', 'Collect sources and take notes'], [2, 3, 0, 1], 'First choose a subject and question, then collect sources, then prepare the presentation, then present and discuss it.'),
                 fill('xq-p16-spanish-project-q3', 'Complete: « Según mis [[1]], la música latina es muy popular entre los jóvenes. » (sources)', [['fuentes']], '« Las fuentes » means sources. « Según mis fuentes » means according to my sources.'),
               ],

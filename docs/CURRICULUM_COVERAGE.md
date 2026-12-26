@@ -35,13 +35,14 @@ Every mapped course and every mapped topic now has at least one published lesson
 
 ### What changed in December 2026
 
-- **37 courses** already had complete lessons. They are unchanged: England KS1 Mathematics and English; KS2 Mathematics, English and Science; KS3 Mathematics, Science and English; 18 GCSE courses; Wales Mathematics Progression Steps 2–5; Scotland Mathematics First Level, Second Level and National 5; Northern Ireland Mathematics KS1, KS2 and KS3.
+- **37 courses** already had complete lessons. They are unchanged: England KS1 Mathematics and English; KS2 Mathematics, English and Science; KS3 Mathematics, Science and English; 19 GCSE courses; Wales Mathematics Progression Steps 2–5; Scotland Mathematics First Level, Second Level and National 5; Northern Ireland Mathematics KS1, KS2 and KS3.
 - **171 courses** that were curriculum-mapped only now have lessons for all **360** of their topics. These are England KS1–KS4 foundation subjects and all A-Level courses; Wales Progression Steps 1–5 and post-16 subjects; Scotland Third/Fourth Level, National 4/5, Higher and Advanced Higher; Northern Ireland KS1–KS4 and post-16 subjects.
 - The new topics live in `src/content/expansions/exp-*.ts` (33 files). `applyExpansions()` in `src/content/expansions/index.ts` replaces the mapped-only skeleton topic with its expanded version and marks the course as published when it has published lessons.
 
 ### Depth of coverage
 
 - Each newly expanded topic has **one** lesson with four pages (teach, example, practice, quiz), two flashcards, two or three vocabulary terms, a four-question checkpoint and a two-question booster: 12 questions per topic.
+- Multiple-choice and multi-select options in the expansion topics are shuffled deterministically by question id when the catalogue loads, so correct answers are spread evenly across the four option positions.
 - Topics that already had lessons keep their original lessons and depth.
 - All new lessons have status "Published". They passed automated integrity checks and self-review, but they have **not** had human subject-specialist review. That review is the next step before any lesson moves to "Verified".
 - A second lesson for topics that have only one lesson is the next depth pass.

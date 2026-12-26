@@ -605,7 +605,7 @@ export const expE1: TopicExpansion[] = [
         minutes: 5,
         questions: [
           mcq('xq-ks1-people-c1', 'About how long ago was Queen Victoria born?', ['About 30 years ago', 'About 200 years ago', 'About 1,000 years ago', 'About 5 years ago'], 1, 'Queen Victoria was born in 1819, which is more than 200 years ago.'),
-          tf('xq-ks1-people-c2', 'Mary Seacole was born in Jamaica.', true, 'Mary Seacole was born in Jamaica in 1805.'),
+          tf('xq-ks1-people-c2', 'Florence Nightingale was a soldier in the Crimean War.', false, 'Florence Nightingale was a nurse, not a soldier. She cared for sick and wounded soldiers in the Crimean War.'),
           order('xq-ks1-people-c3', 'Put these people in order of birth, from earliest to latest.', ['Queen Victoria', 'Mary Seacole', 'Florence Nightingale'], [1, 0, 2], 'Mary Seacole was born in 1805, Queen Victoria in 1819 and Florence Nightingale in 1820.'),
           fill('xq-ks1-people-c4', 'Queen Victoria became queen in [[1]].', [['1837']], 'Queen Victoria became queen in 1837, when she was 18 years old.'),
         ],

@@ -1,4 +1,4 @@
-import type { Course, Topic } from '../types';
+import type { Course, Question, Topic } from '../types';
 import type { TopicExpansion } from './types';
 import { expW1 } from './exp-w1';
 import { expW2 } from './exp-w2';
@@ -73,6 +73,69 @@ export const EXPANSIONS: TopicExpansion[] = [
   ...expS8,
 ];
 
+function seedFrom(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function nextRandom(state: { s: number }): number {
+  state.s = (state.s + 0x6d2b79f5) >>> 0;
+  let t = state.s;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+/** Deterministic Fisher–Yates option order for one question, driven by its id. */
+function optionOrder(id: string, count: number): number[] {
+  const state = { s: seedFrom(id) };
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(nextRandom(state) * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/**
+ * Spreads correct answers across all option positions. The expansion questions were written
+ * with the key often in the same place, so a fixed option shuffle (stable for each question id)
+ * keeps the order balanced without changing any question's meaning.
+ */
+function shuffleQuestion(q: Question): Question {
+  if (q.type === 'mcq') {
+    const order = optionOrder(q.id, q.options.length);
+    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+  }
+  if (q.type === 'multi') {
+    const order = optionOrder(q.id, q.options.length);
+    return {
+      ...q,
+      options: order.map((i) => q.options[i]),
+      answers: q.answers.map((a) => order.indexOf(a)).sort((a, b) => a - b),
+    };
+  }
+  return q;
+}
+
+function shuffleTopic(t: Topic): Topic {
+  return {
+    ...t,
+    lessons: t.lessons.map((l) => ({
+      ...l,
+      pages: l.pages.map((p) => (p.questions ? { ...p, questions: p.questions.map(shuffleQuestion) } : p)),
+    })),
+    checkpoint: t.checkpoint
+      ? { ...t.checkpoint, questions: t.checkpoint.questions.map(shuffleQuestion) }
+      : t.checkpoint,
+    booster: t.booster ? t.booster.map(shuffleQuestion) : t.booster,
+  };
+}
+
 /**
  * Replaces mapped-only skeleton topics with their expanded, published versions and marks
  * every course that now has learnable lessons as published.
@@ -85,7 +148,7 @@ export function applyExpansions(courses: Course[]): Course[] {
       map = new Map();
       byCourse.set(e.courseId, map);
     }
-    map.set(e.topic.id, e.topic);
+    map.set(e.topic.id, shuffleTopic(e.topic));
   }
   return courses.map((c) => {
     const map = byCourse.get(c.id);

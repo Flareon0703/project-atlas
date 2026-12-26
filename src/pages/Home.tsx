@@ -42,7 +42,7 @@ export function Home() {
     ? `Welcome${profile?.yearLabel ? `, ${profile.yearLabel} learner` : ''}! I’m Tavi. Your first lesson is ready — open it and take one small step.`
     : continueItem?.path.next
       ? `Welcome back! ${streak > 0 ? `You’re on a ${streak}-day learning streak. ` : ''}Let’s pick up where you left off: ${continueItem.course.title}.`
-      : `Welcome back! You’ve finished every lesson currently published for your subjects. Try a quick quiz or revise with Quill while new lessons are being written.`;
+      : `Welcome back! You’ve finished every lesson currently published for your subjects. Try a quick quiz or revise with Quill to keep your skills sharp.`;
 
   let continueTo: string;
   let continueLabel: string;
